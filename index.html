@@ -452,9 +452,7 @@
                     </div>
 
                     <div>
-                        <label for="phone" class="block text-sm font-medium text-slate-300 mb-2">
-                            Phone number <span class="text-slate-500 font-normal">(optional)</span>
-                        </label>
+                        <label for="phone" class="block text-sm font-medium text-slate-300 mb-2">Phone number </label>
                         <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel"
                                class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                                placeholder="+977 98XXXXXXXX">
@@ -606,9 +604,10 @@
 
             const name = document.getElementById('name').value;
             const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
             const message = document.getElementById('message').value;
 
-            const text = ` New Portfolio Message\n\n👤 Name: ${name}\n Email: ${email}\n Message: ${message}`;
+            const text = ` New Portfolio Message\n\n👤 Name: ${name}\n Email: ${email}\n Phone: ${phone}\n Message: ${message}`;
 
             submitBtn.disabled = true;
             submitBtn.classList.add('btn-loading');
