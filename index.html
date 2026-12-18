@@ -92,7 +92,8 @@
       <a href="https://github.com/Nischal2061/Nischal-CV/blob/main/Nischal%20CV.pdf" target="_blank" rel="noopener noreferrer" class="nav-link">CV</a>
     </div>
     <button id="menuBtn" class="lg:hidden p-2 -mr-2" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
-      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <svg id="menuOpenIcon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <svg id="menuCloseIcon" class="hidden w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </div>
   <div id="mobileMenu" class="hidden lg:hidden px-6 pb-4 flex-col space-y-3 bg-slate-900">
@@ -321,13 +322,17 @@
   // Mobile menu
   const menuBtn = document.getElementById('menuBtn');
   const mobileMenu = document.getElementById('mobileMenu');
+  const menuOpenIcon = document.getElementById('menuOpenIcon');
+  const menuCloseIcon = document.getElementById('menuCloseIcon');
   function setMenu(open) {
     mobileMenu.classList.toggle('hidden', !open);
     mobileMenu.classList.toggle('flex', open);
+    menuOpenIcon.classList.toggle('hidden', open);
+    menuCloseIcon.classList.toggle('hidden', !open);
     menuBtn.setAttribute('aria-expanded', String(open));
     menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   }
-  menuBtn.addEventListener('click', () => setMenu(mobileMenu.classList.contains('hidden')));
+  menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
   mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && !mobileMenu.classList.contains('hidden')) setMenu(false);
